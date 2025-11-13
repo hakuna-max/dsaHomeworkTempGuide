@@ -1,0 +1,8 @@
+\begin{MintedVerbatim}[commandchars=\\\{\},codes={\catcode`\$=3\catcode`\^=7\catcode`\_=8\relax}]
+\PYG{k}{\PYGZbs{}begin}\PYG{n+nb}{\PYGZob{}}figure\PYG{n+nb}{\PYGZcb{}}[ht!]
+    \PYG{k}{\PYGZbs{}centering} \PYG{c}{\PYGZpc{} 图片居中}
+    \PYG{k}{\PYGZbs{}includegraphics}\PYG{n+na}{[width=\PYGZbs{}textwidth]}\PYG{n+nb}{\PYGZob{}}computation.pdf\PYG{n+nb}{\PYGZcb{}} \PYG{c}{\PYGZpc{} 假设所有图片放在了images文件夹下，图片文件名为 computation.pdf。width=\PYGZbs{}textwidth参数控制图片宽度为文本宽度，可以根据需要调整，比如 width=0.8\PYGZbs{}textwidth。}
+    \PYG{k}{\PYGZbs{}caption}\PYG{n+nb}{\PYGZob{}}示例图片\PYG{n+nb}{\PYGZcb{}}
+    \PYG{k}{\PYGZbs{}label}\PYG{n+nb}{\PYGZob{}}fig: example\PYGZhy{}image\PYG{n+nb}{\PYGZcb{}} \PYG{c}{\PYGZpc{} 图片的标签，方便在正文中使用 \PYGZbs{}ref\PYGZob{}fig: example\PYGZhy{}image\PYGZcb{} 引用该图片}
+\PYG{k}{\PYGZbs{}end}\PYG{n+nb}{\PYGZob{}}figure\PYG{n+nb}{\PYGZcb{}}
+\end{MintedVerbatim}

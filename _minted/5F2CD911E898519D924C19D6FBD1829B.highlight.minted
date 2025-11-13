@@ -1,0 +1,10 @@
+\begin{MintedVerbatim}[commandchars=\\\{\},codes={\catcode`\$=3\catcode`\^=7\catcode`\_=8\relax}]
+\PYG{c+c1}{\PYGZsh{} 在对应的项目文件夹下}
+\PYG{c+c1}{\PYGZsh{} 如果是Windows系统，}
+./venv/Scripts/activate
+uv\PYG{+w}{ }add\PYG{+w}{ }Pygments
+
+\PYG{c+c1}{\PYGZsh{} 如果是macOS，}
+\PYG{n+nb}{source}\PYG{+w}{ }./venv/bin/activate
+uv\PYG{+w}{ }add\PYG{+w}{ }Pygments
+\end{MintedVerbatim}

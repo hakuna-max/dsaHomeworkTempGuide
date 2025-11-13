@@ -1,0 +1,3 @@
+\begin{MintedVerbatim}[commandchars=\\\{\},codes={\catcode`\$=3\catcode`\^=7\catcode`\_=8\relax}]
+xelatex\PYG{+w}{ }\PYGZhy{}shell\PYGZhy{}escape\PYG{+w}{ }main.tex
+\end{MintedVerbatim}

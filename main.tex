@@ -1,0 +1,257 @@
+% !TEX encoding = UTF-8
+% template_guide.tex - 作业模板使用说明
+
+% --- 导入与您作业相同的设置，以保持风格一致 ---
+\input{settings.tex}
+
+
+% --- 修改文档标题和作者信息以适应本说明文档 ---
+\renewcommand{\homeworkTitle}{作业模板使用说明}
+\newcommand{\studentName}{张露平} % 请修改为你的姓名
+
+% --- 文档正文开始 ---
+\begin{document}
+
+% --- 生成标题 ---
+\maketitle
+\thispagestyle{fancy}
+
+\section*{前言}
+
+这是《数据结构与算法（2025-2026-1）》课程的 \LaTeX{} 作业模板说明文档。该文档旨在帮助您创建格式统一、排版合适的、满足本课程要求的作业文档。本文档将详细介绍如何配置环境、使用模板以及最终生成 PDF 作业。
+
+\section{环境配置}
+要成功使用每一章提供的作业模板，您首先需要在您的计算机上搭建一个完整的 \LaTeX{} 环境。这主要包括三个部分：\LaTeX{} 发行版、所需字体以及代码高亮工具。
+
+\subsection{安装 LaTeX 发行版}
+\LaTeX 发行版是编译 \texttt{.tex} 文件所必需的软件集合。这里推荐安装 \href{https://www.tug.org/texlive/}{TeX Live}，它跨平台（支持 Windows, macOS, Linux）且宏包齐全。macOS 系统也可以选择 \href{https://tug.org/mactex/}{MacTeX}。
+\begin{itemize}
+    \item \textbf{安装指南}：详细的安装步骤，请参考清华大学镜像站提供的中文指南：\href{https://mirrors.tuna.tsinghua.edu.cn/CTAN/info/install-latex-guide-zh-cn/install-latex-guide-zh-cn.pdf}{\texttt{一份简短的关于 \LaTeX{} 安装的介绍}}
+    \item \textbf{重要提示}：安装时请选择“完整安装”（Full Scheme），以避免后续因缺少宏包而导致编译失败。
+\end{itemize}
+
+\subsection{安装所需字体}
+作业模板指定了几款特定的开源字体以获得最佳显示效果，您需要手动下载并安装它们到您的操作系统中：
+\begin{itemize}
+    \item \textbf{英文字体}：IBM Plex (Serif, Sans, Mono)。您可以从 \href{https://github.com/IBM/plex}{GitHub 仓库} 下载。
+    \item \textbf{中文字体}：霞鹜文楷 (LXGW WenKai)。您可以从其 \href{https://github.com/lxgw/LxgwWenKai}{GitHub 仓库} 下载。
+\end{itemize}
+下载后，解压字体文件，并在您的操作系统中安装它们（通常是双击字体文件或将其拖入系统字体文件夹）。\textbf{注意：在Windows系统中，字体安装时需要选择“为所有用户安装”（如Figure~\ref{fig: font-install-windows}所示），以确保 \LaTeX{} 能够正确识别。如果不方便下载，请找到\mintinline{text}{courseGuide/font-install}字体安装压缩包，解压后安装。}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\textwidth]{font-install.png}
+    \caption{Windows 系统中安装字体时选择“为所有用户安装”}
+    \label{fig: font-install-windows}
+\end{figure}
+
+\subsection{安装 Python 及 Pygments}
+作业模板使用 \texttt{minted} 宏包来实现代码高亮。该宏包需要 Python 环境和一个名为 \href{https://pygments.org/}{Pygments} 的库。
+\begin{enumerate}
+    \item \textbf{安装 Python}：如果您的系统中没有 Python，请从 \href{https://www.python.org/downloads/}{Python 官网} 下载并安装。
+    \item \textbf{安装 Pygments}：打开您系统的\textbf{终端}（或命令提示符），运行以下命令：
+          \begin{minted}{bash}
+                pip install Pygments
+          \end{minted}
+\end{enumerate}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{windows-terminal.png}
+    \caption{Windows 系统中的终端}
+    \label{fig: windows-terminal}
+\end{figure}
+
+如果您使用的是 \href{https://www.anaconda.com/}{Anaconda} 或 \href{https://www.anaconda.com/docs/getting-started/miniconda/main}{Miniconda}，可以通过以下命令安装 \href{https://pygments.org/}{Pygments}：
+\begin{minted}{bash}
+    conda install -c conda-forge pygments
+\end{minted}
+
+如果您使用其他 Python 环境管理工具（如 \href{https://virtualenv.pypa.io/en/latest/}{virtualenv}、\href{https://docs.python.org/3/library/venv.html}{venv}、\href{https://docs.astral.sh/uv/guides/install-python/}{uv}、\href{https://python-poetry.org/}{poetry}等），请确保在激活相应环境后安装 Pygments。比如，使用 \href{https://docs.astral.sh/uv/guides/install-python/}{uv} 时：
+\begin{minted}{bash}
+    # 在对应的项目文件夹下
+    # 如果是Windows系统，
+    ./venv/Scripts/activate
+    uv add Pygments
+
+    # 如果是macOS，
+    source ./venv/bin/activate
+    uv add Pygments
+\end{minted}
+
+\section{模板文件结构说明}
+作业模板包含三个核心文件，各司其职：
+\begin{itemize}
+    \item \texttt{main.tex}：\textbf{主文件}。这是您需要编译的入口文件。它负责整合设置和内容，并生成最终的文档。
+    \item \texttt{settings.tex}：\textbf{配置文件}。它定义了文档的格式、引用的宏包、字体、页眉页脚等。除非您非常了解 LaTeX，否则\textbf{不建议修改此文件}。
+    \item \texttt{content.tex}：\textbf{内容文件}。这是您完成所有作业的地方。您绝大部分的编辑工作都将在此文件中进行。
+\end{itemize}
+
+
+\section{如何使用模板}
+\subsection{第一步：修改个人信息}
+打开主文件 \texttt{main.tex}，找到以下代码块，并将姓名和学号修改为您自己的信息。
+
+\begin{minted}{latex}
+    \newcommand{\studentName}{张露平} % 请修改为你的姓名
+    \newcommand{\studentID}{20xx00xx} % 请修改为你的学号
+\end{minted}
+
+\subsection{第二步：在 \texttt{content.tex} 中撰写答案}
+您所有的作业解答都应该在 \texttt{content.tex} 文件中完成。请遵循以下结构来组织您的答案：
+\begin{itemize}
+    \item \textbf{每个题目使用一个 \texttt{\textbackslash section\{\}} 命令}。模板已将 section 标题格式化为“问题一”、“问题二”等。
+    \item \textbf{在每个题目的解答部分前，使用 \texttt{\textbackslash subsection*\{解：\}} 来开始}。这会生成一个不带编号的“解：”小标题，使结构清晰。
+\end{itemize}
+
+
+\section{如何编译生成 PDF}
+
+由于本模板使用了 \texttt{xeCJK} 支持中文和 \texttt{minted} 支持代码高亮，因此必须使用 \textbf{XeLaTeX} 编译器，并开启 \textbf{-shell-escape} 选项。
+
+\begin{itemize}
+    \item \textbf{使用命令行编译}：
+          在终端中，进入模板文件所在的目录，然后执行以下命令：
+          \begin{minted}{bash}
+xelatex -shell-escape main.tex
+    \end{minted}
+          您可能需要执行两次以确保目录和引用正确生成。
+
+    \item \textbf{使用 LaTeX 编辑器编译}（推荐）：
+          大多数现代 LaTeX 编辑器（如 TeXstudio, VS Code with LaTeX Workshop 插件）都支持配置编译链。请在编辑器的设置中，将默认编译器设置为 \textbf{XeLaTeX}，并在编译选项中添加 \texttt{-shell-escape} 参数。
+\end{itemize}
+
+我是用 VS Code 编辑器来编辑\LaTeX{}文档，相应的编译设置已在\mintinline{text}{./vscode/settings.json}中配置，如果您想从零开始配置，也可以参考Listing~\ref{lst: vscode-latex-settings}，在您的\mintinline{text}{./vscode/settings.json}设置文件添加相应的设置。
+
+\textbf{注意：使用该设置的前提是您已经在 VS Code 编辑器安装了 LaTeX Workshop 插件。}在此配置下，每次保存 \texttt{.tex} 文件时（比如按下 \mintinline{text}{Ctrl+S}），VS Code 会自动使用 XeLaTeX 编译并生成一个名为\texttt{main.pdf}的 PDF 文件。这也是您提交作业时需要上传的文件（在上传之前，请将文件名以\textbf{学号+姓名}的格式重命名）。最后的PDF文档样式，请参考\mintinline{text}{courseGuide/homeworkTemp.pdf}。
+
+关于LaTeX Workshop 插件的安装与使用，请参考\href{https://github.com/James-Yu/LaTeX-Workshop}{LaTeX Workshop 官方文档}。
+
+\begin{listing}[ht!]
+    \begin{minted}{json}
+        "latex-workshop.formatting.latex": "latexindent",
+            "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
+            "latex-workshop.latex.recipes": [
+                {
+                    "name": "latexmk (xelatex with shell-escape)",
+                    "tools": [
+                        "latexmk_xelatex_shell_escape"
+                    ]
+                }
+            ],
+            "latex-workshop.latex.tools": [
+                {
+                    "name": "latexmk_xelatex_shell_escape",
+                    "command": "latexmk",
+                    "args": [
+                        "-synctex=1",
+                        "-interaction=nonstopmode",
+                        "-file-line-error",
+                        "-xelatex",
+                        "-shell-escape",
+                        "%DOC%"
+                    ]
+                }
+            ],
+            "latex-workshop.latex.recipe.default": "latexmk (xelatex with shell-escape)",
+            "latex-workshop.latex.clean.method": "glob",
+            "latex-workshop.latex.autoClean.run": "onBuilt",
+            "latex-workshop.message.error.show": false,
+            "latex-workshop.message.warning.show": false,
+            "latex-workshop.message.log.show": true
+        \end{minted}
+    \caption{VS Code 中 LaTeX Workshop 插件的编译设置示例}
+    \label{lst: vscode-latex-settings}
+\end{listing}
+
+
+\section{更多学习资源}
+
+如果您希望深入学习 LaTeX 的使用，而不仅仅是填充模板，我推荐阅读\href{https://texdoc.org/serve/lshort-zh-cn.pdf/0}{\texttt{一份（不太）简短的\LaTeX 介绍}}，这是一本非常全面的入门书籍，涵盖了从基础语法到高级排版技巧的各个方面。
+
+\section{示例}
+\subsection{关于在文档中使用 \texttt{minted} 宏包实现代码高亮示例}
+
+\begin{listing}[ht!]
+    \begin{lstlisting}[
+        language=TeX,
+        numbers=left, 
+        numberstyle=\tiny\color{black},
+        numbersep=1em,
+        xleftmargin=2em,
+        lineskip=0.2\baselineskip
+        ]
+\begin{minted}{python}
+    class ListNode:
+        def __init__(self, x):
+            self.val = x
+            self.next = None
+\end{minted}
+    \end{lstlisting}
+    \caption{minted 环境使用示例}
+    \label{lst: minted-example}
+\end{listing}
+
+Listing~\ref{lst: minted-example} 展示了如何使用 \mintinline{latex}{minted} 环境来插入代码。该环境可以在文档中生成高亮的代码块，如Listing~\ref{lst: minted-in-text}所示。
+
+\begin{listing}[ht!]
+    \begin{minted}{python}
+        class ListNode:
+            def __init__(self, x):
+                self.val = x
+                self.next = None
+    \end{minted}
+    \caption{\mintinline{latex}{minted}环境在文中的显示效果示例}
+    \label{lst: minted-in-text}
+\end{listing}
+
+您也可能在行内插入代码片段，可以使用 \mintinline{latex}{\mintinline{language}{code}} 命令。例如，\mintinline{latex}{\mintinline{python}{ListNode}} 会生成 \mintinline{python}{ListNode}。
+
+
+\subsection{图片的插入：}
+
+你可以使用 \mintinline{latex}{figure} 环境来插入图片。例如：
+\begin{listing}[ht!]
+    \begin{minted}{latex}
+        \begin{figure}[ht!]
+            \centering % 图片居中
+            \includegraphics[width=\textwidth]{computation.pdf} % 假设所有图片放在了images文件夹下，图片文件名为 computation.pdf。width=\textwidth参数控制图片宽度为文本宽度，可以根据需要调整，比如 width=0.8\textwidth。
+            \caption{示例图片}
+            \label{fig: example-image} % 图片的标签，方便在正文中使用 \ref{fig: example-image} 引用该图片
+        \end{figure}
+    \end{minted}
+    \caption{\mintinline{latex}{figure} 环境示例}
+    \label{lst: figure-example}
+\end{listing}
+
+Listing~\ref{lst: figure-example} 展示了如何使用 \mintinline{latex}{figure} 环境来插入图片。该环境可以在文档中生成图片，例如：
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=\textwidth]{computation.pdf}
+    \caption{示例图片}
+    \label{fig: example-image}
+\end{figure}
+
+\subsection{公式的编辑：}
+
+你可以使用 \mintinline{latex}{$} $\cdots$ \mintinline{latex}{$} 来插入行内数学公式，例如 \mintinline{latex}{$O(n \log n)$}，这会生成“$O(n \log n)$”。对于独立的公式，你可以使用 \mintinline{latex}{equation} 环境：
+
+\begin{listing}[ht!]
+    \begin{minted}{latex}
+        \begin{equation}
+            \label{eq: masterTheorem} % 公式的标签，方便在正文中使用 \ref{eq: masterTheorem} 引用该公式
+            T(n) = 2T(n/2) + O(n)
+        \end{equation}
+    \end{minted}
+    \caption{\mintinline{latex}{equation} 环境示例}
+    \label{lst: equaiton-example}
+\end{listing}
+
+Listing~\ref{lst: equaiton-example} 展示了如何使用 \mintinline{latex}{equation} 环境来插入数学公式。该环境可以在文档中生成独立的数学公式，例如：
+
+\begin{equation}
+    T(n) = 2T(n/2) + O(n)
+\end{equation}
+
+\end{document}

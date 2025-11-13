@@ -1,0 +1,4 @@
+\begin{MintedVerbatim}[commandchars=\\\{\},codes={\catcode`\$=3\catcode`\^=7\catcode`\_=8\relax}]
+\PYG{k}{\PYGZbs{}newcommand}\PYG{n+nb}{\PYGZob{}}\PYG{k}{\PYGZbs{}studentName}\PYG{n+nb}{\PYGZcb{}}\PYG{n+nb}{\PYGZob{}}张露平\PYG{n+nb}{\PYGZcb{}} \PYG{c}{\PYGZpc{} 请修改为你的姓名}
+\PYG{k}{\PYGZbs{}newcommand}\PYG{n+nb}{\PYGZob{}}\PYG{k}{\PYGZbs{}studentID}\PYG{n+nb}{\PYGZcb{}}\PYG{n+nb}{\PYGZob{}}20xx00xx\PYG{n+nb}{\PYGZcb{}} \PYG{c}{\PYGZpc{} 请修改为你的学号}
+\end{MintedVerbatim}

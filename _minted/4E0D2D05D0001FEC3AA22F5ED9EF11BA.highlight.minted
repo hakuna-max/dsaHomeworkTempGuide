@@ -1,0 +1,6 @@
+\begin{MintedVerbatim}[commandchars=\\\{\},codes={\catcode`\$=3\catcode`\^=7\catcode`\_=8\relax}]
+\PYG{k}{\PYGZbs{}begin}\PYG{n+nb}{\PYGZob{}}equation\PYG{n+nb}{\PYGZcb{}}
+    \PYG{k}{\PYGZbs{}label}\PYG{n+nb}{\PYGZob{}}eq: masterTheorem\PYG{n+nb}{\PYGZcb{}} \PYG{c}{\PYGZpc{} 公式的标签，方便在正文中使用 \PYGZbs{}ref\PYGZob{}eq: masterTheorem\PYGZcb{} 引用该公式}
+    T(n) = 2T(n/2) + O(n)
+\PYG{k}{\PYGZbs{}end}\PYG{n+nb}{\PYGZob{}}equation\PYG{n+nb}{\PYGZcb{}}
+\end{MintedVerbatim}
